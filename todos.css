@@ -1,0 +1,79 @@
+.todos-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-md);
+    background-color: var(--neutral-light);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+    cursor: pointer;
+}
+
+.todo-item:hover {
+    background-color: #f0f0f0;
+}
+
+.todo-checkbox {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    accent-color: var(--primary-orange);
+    flex-shrink: 0;
+}
+
+.todo-label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+    cursor: pointer;
+    flex: 1;
+}
+
+.todo-emoji {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.todo-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+}
+
+.todo-title {
+    font-weight: 600;
+    color: var(--neutral-dark);
+    font-size: 14px;
+}
+
+.todo-meta {
+    font-size: 12px;
+    color: var(--neutral-gray-2);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.todo-checkbox:checked+.todo-label {
+    opacity: 0.6;
+}
+
+.todo-checkbox:checked+.todo-label .todo-title {
+    text-decoration: line-through;
+    color: var(--neutral-gray-2);
+}
+
+@media (max-width: 768px) {
+    .todo-item {
+        padding: var(--space-sm);
+    }
+    .todo-emoji {
+        font-size: 18px;
+    }
+}

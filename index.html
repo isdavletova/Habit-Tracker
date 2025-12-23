@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HabitFlow - Daily Habit Tracker Dashboard</title>
+    <link rel="stylesheet" href="global.css">
+    <link rel="stylesheet" href="layout.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="sidebar.css">
+    <link rel="stylesheet" href="cards.css">
+    <link rel="stylesheet" href="calendar.css">
+    <link rel="stylesheet" href="todos.css">
+    <link rel="stylesheet" href="charts.css">
+    <link rel="stylesheet" href="modal.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="greeting">Happy <span class="day-name">Tuesday</span> 👋</h1>
+                <p class="date-display">30 Dec 2024, 10:03 am</p>
+            </div>
+
+            <button class="btn btn-primary btn-large" id="addHabitBtn">
+        <span class="btn-icon">+</span> New Habit
+      </button>
+
+            <button class="btn btn-secondary btn-large">
+        Browse Popular Habits
+      </button>
+
+            <!-- Calendar -->
+            <div class="calendar-section">
+                <h3 class="section-title">December, 2024</h3>
+                <div class="calendar-nav">
+                    <button class="nav-btn" id="prevMonth">&lt;</button>
+                    <button class="nav-btn nav-btn-active" id="todayBtn"></button>
+                    <button class="nav-btn" id="nextMonth">&gt;</button>
+                </div>
+                <div class="calendar" id="calendar"></div>
+                <div class="calendar-stats">
+                    <span id="monthChange" class="stats-text">+3.2% from last month</span>
+                </div>
+            </div>
+
+            <!-- Mobile App Promo -->
+            <div class="promo-card">
+                <div class="promo-emoji">🤖</div>
+                <h4>Sync anywhere with HabitFlow Mobile App</h4>
+                <p>Download now, sync later!</p>
+                <button class="btn btn-secondary btn-small">Download App</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Row: Weather & Should Do -->
+            <div class="top-row">
+                <!-- Weather Card -->
+                <div class="card weather-card">
+                    <div class="card-header">
+                        <h3>Weather</h3>
+                        <a href="#" class="view-details">View Details</a>
+                    </div>
+                    <div class="weather-content">
+                        <div class="weather-display">
+                            <div class="weather-icon">🌤️</div>
+                            <div class="weather-temp">12°C</div>
+                        </div>
+                        <div class="weather-details">
+                            <div class="weather-item">
+                                <span class="weather-label">Wind</span>
+                                <span class="weather-value">2-4 km/h</span>
+                            </div>
+                            <div class="weather-item">
+                                <span class="weather-label">Pressure</span>
+                                <span class="weather-value">102m</span>
+                            </div>
+                            <div class="weather-item">
+                                <span class="weather-label">Humidity</span>
+                                <span class="weather-value">42%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <svg class="weather-illustration" viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="80" cy="40" r="20" fill="#FFD700" opacity="0.8"/>
+            <g id="umbrella">
+              <path d="M100 80 Q80 60 60 65 Q40 70 50 85 L150 85 Q160 70 140 65 Q120 60 100 80" fill="#8B4513"/>
+              <line x1="100" y1="85" x2="100" y2="120" stroke="#333" stroke-width="2"/>
+            </g>
+            <g id="plants" opacity="0.6">
+              <ellipse cx="30" cy="130" rx="15" ry="20" fill="#90EE90"/>
+              <ellipse cx="170" cy="130" rx="15" ry="20" fill="#90EE90"/>
+            </g>
+          </svg>
+                </div>
+
+                <!-- Should Do Card -->
+                <div class="card should-do-card">
+                    <div class="card-header">
+                        <h3>Should Do!</h3>
+                        <a href="#" class="view-details">View Details</a>
+                    </div>
+                    <div class="should-do-content">
+                        <div class="should-do-item">
+                            <div class="should-do-emoji">💪</div>
+                            <div class="should-do-text">
+                                <p>We go jiimmm!!</p>
+                                <span class="should-do-meta">4.2k love this</span>
+                            </div>
+                        </div>
+                        <div class="should-do-item">
+                            <div class="should-do-emoji">😴</div>
+                            <div class="should-do-text">
+                                <p>The 5am club</p>
+                                <span class="should-do-meta">5.4k love this</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Row: Todos -->
+            <div class="middle-row">
+                <!-- Today's Todos -->
+                <div class="card todos-card">
+                    <div class="card-header">
+                        <h3>Today's Todos</h3>
+                        <a href="#" class="view-details">View Details</a>
+                    </div>
+                    <div class="todos-content" id="todosList">
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo-1" class="todo-checkbox">
+                            <label for="todo-1" class="todo-label">
+                <span class="todo-emoji">🎓</span>
+                <div class="todo-details">
+                  <span class="todo-title">Study</span>
+                  <span class="todo-meta">10:00am • K-Cafe</span>
+                </div>
+              </label>
+                        </div>
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo-2" class="todo-checkbox">
+                            <label for="todo-2" class="todo-label">
+                <span class="todo-emoji">🛒</span>
+                <div class="todo-details">
+                  <span class="todo-title">Groceries</span>
+                  <span class="todo-meta">02:00pm • Hayday Market</span>
+                </div>
+              </label>
+                        </div>
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo-3" class="todo-checkbox">
+                            <label for="todo-3" class="todo-label">
+                <span class="todo-emoji">🥗</span>
+                <div class="todo-details">
+                  <span class="todo-title">Eat Healthy Food</span>
+                  <span class="todo-meta">08:30am • Home</span>
+                </div>
+              </label>
+                        </div>
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo-4" class="todo-checkbox">
+                            <label for="todo-4" class="todo-label">
+                <span class="todo-emoji">📚</span>
+                <div class="todo-details">
+                  <span class="todo-title">Read-a-book</span>
+                  <span class="todo-meta">08:00am • Library</span>
+                </div>
+              </label>
+                        </div>
+                        <div class="todo-item">
+                            <input type="checkbox" id="todo-5" class="todo-checkbox">
+                            <label for="todo-5" class="todo-label">
+                <span class="todo-emoji">🏊</span>
+                <div class="todo-details">
+                  <span class="todo-title">Swimming for 45min</span>
+                  <span class="todo-meta">06:00am • Gym Pool</span>
+                </div>
+              </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integration Card -->
+                <div class="card integration-card">
+                    <div class="integration-icon">🎵</div>
+                    <h4>Connect your Spotify account</h4>
+                    <p>Empower yourself with habit tracking while enjoying uninterrupted music</p>
+                    <button class="btn btn-dark btn-large">Link Account</button>
+                    <div class="integration-promo">
+                        <p>More Integrations</p>
+                        <span class="badge">43+ apps</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Analytics & Habits -->
+            <div class="bottom-row">
+                <!-- Analytics Card -->
+                <div class="card analytics-card">
+                    <div class="card-header">
+                        <h3>Analytics</h3>
+                        <a href="#" class="view-details">View Details</a>
+                    </div>
+                    <div class="analytics-grid">
+                        <div class="analytics-item">
+                            <div class="habit-circle" data-percentage="58">
+                                <svg viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" class="circle-bg"></circle>
+                  <circle cx="60" cy="60" r="50" class="circle-progress" id="circleProgress"></circle>
+                </svg>
+                                <div class="circle-text">
+                                    <p class="circle-label">Positive Habits</p>
+                                    <p class="circle-value">+58.2%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="analytics-item">
+                            <div class="habits-wrapped-card">
+                                <h5>Habits Wrapped 2024</h5>
+                                <button class="btn btn-secondary btn-small">View</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Favorite Habits Chart -->
+                    <div class="favorite-habits">
+                        <div class="chart-header">
+                            <h4>Favorite Habits</h4>
+                            <div class="chart-filters">
+                                <input type="text" placeholder="Search" class="search-input">
+                                <select class="month-select">
+                  <option>December</option>
+                  <option>November</option>
+                  <option>October</option>
+                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <div class="chart-legend">
+                                <span class="legend-date">Fri 11</span>
+                                <span class="legend-date">Fri 12</span>
+                                <span class="legend-date">Fri 13</span>
+                                <span class="legend-date">Fri 14</span>
+                                <span class="legend-date">Fri 15</span>
+                            </div>
+                            <div class="habit-bars">
+                                <div class="habit-bar-group">
+                                    <div class="habit-bar" style="height: 75%; background-color: #9b87d6;"></div>
+                                    <div class="habit-label">Tennis</div>
+                                    <div class="habit-percent">24%</div>
+                                </div>
+                                <div class="habit-bar-group">
+                                    <div class="habit-bar" style="height: 60%; background-color: #ff9f43;"></div>
+                                    <div class="habit-label">Swimming</div>
+                                    <div class="habit-percent">18%</div>
+                                </div>
+                                <div class="habit-bar-group">
+                                    <div class="habit-bar" style="height: 65%; background-color: #4b7bec;"></div>
+                                    <div class="habit-label">Gym</div>
+                                    <div class="habit-percent">20%</div>
+                                </div>
+                                <div class="habit-bar-group">
+                                    <div class="habit-bar" style="height: 50%; background-color: #a4de6c;"></div>
+                                    <div class="habit-label">Reading</div>
+                                    <div class="habit-percent">15%</div>
+                                </div>
+                                <div class="habit-bar-group">
+                                    <div class="habit-bar" style="height: 55%; background-color: #ff6b5b;"></div>
+                                    <div class="habit-label">Design</div>
+                                    <div class="habit-percent">17%</div>
+                                </div>
+                                <div class="habit-bar-group">
+                                    <div class="habit-bar" style="height: 70%; background-color: #ff9f43;"></div>
+                                    <div class="habit-label">Study</div>
+                                    <div class="habit-percent">22%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Services -->
+                <div class="card featured-services">
+                    <div class="card-header">
+                        <h3>Featured Services</h3>
+                    </div>
+                    <div class="services-grid">
+                        <div class="service-card service-blue">
+                            <h5>IT Management Services</h5>
+                            <button class="service-btn">→</button>
+                        </div>
+                        <div class="service-card service-orange">
+                            <h5>Data Tracking & Security</h5>
+                            <button class="service-btn">→</button>
+                        </div>
+                        <div class="service-card service-yellow">
+                            <h5>Website Development</h5>
+                            <button class="service-btn">→</button>
+                        </div>
+                        <div class="service-card service-pink">
+                            <h5>Modern Technology Solution</h5>
+                            <button class="service-btn">→</button>
+                        </div>
+                        <div class="service-card service-purple">
+                            <h5>UI/UX Design Services</h5>
+                            <button class="service-btn">→</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Running Competition -->
+            <div class="card competition-card">
+                <h3>Running Competition</h3>
+                <div class="competition-details">
+                    <div class="competition-info">
+                        <div class="info-item">
+                            <span class="info-icon">📅</span>
+                            <span class="info-text">31 Dec</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">📍</span>
+                            <span class="info-text">20miles</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-icon">⏰</span>
+                            <span class="info-text">09:00</span>
+                        </div>
+                    </div>
+                    <div class="competition-map">
+                        <svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg">
+              <path d="M20 80 Q60 40 100 50 T180 90" stroke="#ddd" stroke-width="2" fill="none"/>
+              <circle cx="20" cy="80" r="8" fill="#4b7bec"/>
+              <circle cx="180" cy="90" r="8" fill="#ff6b5b"/>
+              <text x="30" y="100" font-size="12" fill="#999">Starting Point</text>
+            </svg>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Habit Modal -->
+    <div class="modal" id="habitModal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeModal">&times;</button>
+            <h2>Create New Habit</h2>
+            <form id="habitForm">
+                <div class="form-group">
+                    <label for="habitName">Habit Name</label>
+                    <input type="text" id="habitName" placeholder="e.g., Morning Yoga" required>
+                </div>
+                <div class="form-group">
+                    <label for="habitCategory">Category</label>
+                    <select id="habitCategory" required>
+            <option value="">Select category...</option>
+            <option value="health">Health</option>
+            <option value="learning">Learning</option>
+            <option value="productivity">Productivity</option>
+            <option value="wellness">Wellness</option>
+          </select>
+                </div>
+                <div class="form-group">
+                    <label for="habitTime">Time of Day</label>
+                    <input type="time" id="habitTime" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-large">Create Habit</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>

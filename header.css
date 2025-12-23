@@ -1,0 +1,35 @@
+.sidebar-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+    margin-bottom: var(--space-md);
+}
+
+.greeting {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--neutral-dark);
+    margin-bottom: var(--space-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+}
+
+.day-name {
+    color: var(--neutral-dark);
+}
+
+.date-display {
+    font-size: 12px;
+    color: var(--neutral-gray-2);
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .greeting {
+        font-size: 24px;
+    }
+    .sidebar-header {
+        padding: var(--space-lg);
+    }
+}
